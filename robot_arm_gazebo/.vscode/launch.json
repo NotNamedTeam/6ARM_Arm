@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "GS2: отладка в Gazebo",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/lidar_gs2/python-with-ros.sh",
+      "program": "${workspaceFolder}/lidar_gs2/debug-demo.py",
+      "args": ["${input:gs2Orientation}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": false
+    },
+    {
+      "name": "GS2: отладка расчёта матриц",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/lidar_gs2/python-with-ros.sh",
+      "program": "${workspaceFolder}/lidar_gs2/debug-demo.py",
+      "args": ["${input:gs2Orientation}", "--calculate-only"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": false
+    }
+  ],
+  "inputs": [
+    {
+      "id": "gs2Orientation",
+      "type": "pickString",
+      "description": "Положение GS2 в сцене Gazebo",
+      "options": [
+        {"label": "Вертикальный скан", "value": "vertical"},
+        {"label": "Горизонтальный скан", "value": "horizontal"}
+      ],
+      "default": "vertical"
+    }
+  ]
+}

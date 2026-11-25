@@ -107,7 +107,7 @@ class Arm:
             time.sleep(.05)
         raise RuntimeError('Joint-state feedback was not received from Gazebo')
 
-    def settle(self, targets, timeout=25):
+    def settle(self, targets, timeout=25, *, angle_tolerance_deg=1.0):
         deadline = time.monotonic() + timeout
         stable_since = None
         while time.monotonic() < deadline:
@@ -116,7 +116,7 @@ class Arm:
             errors = {name: abs(snapshot.get(name, {}).get('position', float('inf')) - value)
                       for name, value in targets.items()}
             settled = all(
-                error < (.0006 if 'finger_' in name else math.radians(1.0))
+                error < (.0006 if 'finger_' in name else math.radians(angle_tolerance_deg))
                 and abs(snapshot[name]['velocity']) < (.002 if 'finger_' in name else .03)
                 for name, error in errors.items())
             if settled:
@@ -132,7 +132,7 @@ class Arm:
             name: {'position_error': error, 'velocity': snapshot.get(name, {}).get('velocity')}
             for name, error in errors.items()}))
 
-    def move(self, label, targets):
+    def move(self, label, targets, *, wait_for_pose=None):
         print(label, flush=True)
         with self.lock:
             start = {name: self.states[name]['position'] for name in targets}
@@ -150,7 +150,12 @@ class Arm:
                 break
             time.sleep(.04)
         self.targets(targets)
-        actual = self.settle(targets)
+        if wait_for_pose is None:
+            actual = self.settle(targets)
+        else:
+            wait_for_pose()
+            with self.lock:
+                actual = dict(self.states)
         self.results.append({'phase': label, 'targets': targets,
                              'measured': {name: actual[name]['position'] for name in targets}})
         print('  Подтверждено по показаниям суставов Gazebo.', flush=True)

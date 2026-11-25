@@ -1,0 +1,119 @@
+{
+  "result": "passed",
+  "hardware_connection": "none",
+  "started_at": "2026-11-19T12:03:00.600713+00:00",
+  "model_sha256": "d30309a070d0774c07bd2ab314958c5dd21af11cb0b0f8f1c4cbcd2ed37f4aea",
+  "box_front_y_mm": 95.0,
+  "positions_mm": {
+    "home": {
+      "y": 39.40890584669564,
+      "z": 313.9657126769949
+    },
+    "approach": {
+      "y": 89.39677326205401,
+      "z": 297.6175217479714
+    },
+    "contact": {
+      "y": 95.00055528260744,
+      "z": 299.3132417476156
+    },
+    "after_downstroke": {
+      "y": 95.00094807404284,
+      "z": 278.6335207557948
+    },
+    "retreated": {
+      "y": 78.22910532184665,
+      "z": 283.4423312183039
+    },
+    "returned_home": {
+      "y": 40.01306862304074,
+      "z": 313.6398886580305
+    }
+  },
+  "joint_phases": [
+    {
+      "phase": "Вертикальная опорная поза",
+      "targets": {
+        "base_yaw_joint": 0,
+        "shoulder_joint": 0,
+        "elbow_joint": 0,
+        "wrist_pitch_joint": 0,
+        "wrist_roll_joint": 0
+      },
+      "measured": {
+        "base_yaw_joint": 4.9856779254550845e-05,
+        "shoulder_joint": -0.0005745485356283232,
+        "elbow_joint": -0.001210792521094655,
+        "wrist_pitch_joint": -0.002981356592629022,
+        "wrist_roll_joint": 8.43447668610319e-05
+      }
+    },
+    {
+      "phase": "Подвод с номинальным зазором 10 мм",
+      "targets": {
+        "shoulder_joint": -0.698273950300192,
+        "elbow_joint": 0.5752419535767904,
+        "wrist_pitch_joint": 0.1230319967234016
+      },
+      "measured": {
+        "shoulder_joint": -0.7241753846696848,
+        "elbow_joint": 0.5828569206829127,
+        "wrist_pitch_joint": 0.12017340789989281
+      }
+    },
+    {
+      "phase": "Прижать верхний край этикетки",
+      "targets": {
+        "shoulder_joint": -0.5877642555482924,
+        "elbow_joint": 0.2026953216064572,
+        "wrist_pitch_joint": 0.38506893394183517
+      },
+      "measured": {
+        "shoulder_joint": -0.6041173076212847,
+        "elbow_joint": 0.20661507616971916,
+        "wrist_pitch_joint": 0.41196341235601314
+      }
+    },
+    {
+      "phase": "Отвод ролика",
+      "targets": {
+        "wrist_pitch_joint": 0.2026218209141861
+      },
+      "measured": {
+        "wrist_pitch_joint": 0.2007721954855858
+      }
+    },
+    {
+      "phase": "Возврат к исходной позиции",
+      "targets": {
+        "base_yaw_joint": 0,
+        "shoulder_joint": 0,
+        "elbow_joint": 0,
+        "wrist_pitch_joint": 0,
+        "wrist_roll_joint": 0
+      },
+      "measured": {
+        "base_yaw_joint": -1.1408275955592016e-16,
+        "shoulder_joint": 0.009994449137553782,
+        "elbow_joint": -0.01718017306925349,
+        "wrist_pitch_joint": -0.00450071094993298,
+        "wrist_roll_joint": 9.251184493740917e-05
+      }
+    }
+  ],
+  "contact_model": "roller alignment checked by kinematics; adhesion is shown visually",
+  "lead": {
+    "target_liner_mm": 3.623,
+    "computed_feed_mm": 3.623,
+    "feed_angle_rad": 0.7246,
+    "pinch_angle_rad": 0.7246
+  },
+  "feed": {
+    "computed_feed_mm": 16.376999999999974,
+    "pinch_feed_mm": 16.377000000000027,
+    "target_liner_mm": 16.377,
+    "max_wall_error_mm": 0.06768619270360432
+  },
+  "label_spawned": true,
+  "finished_at": "2026-11-19T12:04:21.670091+00:00"
+}

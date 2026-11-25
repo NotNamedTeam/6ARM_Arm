@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.10">
+  <world name="gs2_horizontal">
+    <physics name="robot_physics" type="ignored">
+      <max_step_size>.0005</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <scene>
+      <ambient>.65 .65 .65 1</ambient>
+      <background>.93 .94 .96 1</background>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 3 0 0 0</pose>
+      <diffuse>.85 .85 .85 1</diffuse>
+      <direction>-.5 -.3 -1</direction>
+    </light>
+    <include>
+      <uri>model://robot_arm_freecad</uri>
+    </include>
+    <model name="ground">
+      <static>true</static>
+      <link name="ground">
+        <visual name="ground_visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>2 2</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>.76 .78 .8 1</ambient>
+            <diffuse>.76 .78 .8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>2 2</size>
+            </plane>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="carton_reference">
+      <static>true</static>
+      <link name="carton">
+        <pose>0 .185 .32 0 0 .1396263402</pose>
+        <visual name="carton_visual">
+          <geometry>
+            <box>
+              <size>.25 .15 .30</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.65 .48 .31 1</ambient>
+            <diffuse>.65 .48 .31 1</diffuse>
+          </material>
+        </visual>
+        <collision name="carton_collision">
+          <geometry>
+            <box>
+              <size>.25 .15 .30</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <model name="gs2_stationary_mount">
+      <static>true</static>
+      <link name="mount">
+        <visual name="foot_visual">
+          <pose>.067 0 .008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.055 .028 .008</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .32 1</ambient>
+            <diffuse>.23 .27 .32 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot_collision">
+          <pose>.067 0 .008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.055 .028 .008</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="post_visual">
+          <pose>.086 0 .117 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.012 .016 .213</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .32 1</ambient>
+            <diffuse>.23 .27 .32 1</diffuse>
+          </material>
+        </visual>
+        <collision name="post_collision">
+          <pose>.086 0 .117 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.012 .016 .213</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="bracket_visual">
+          <pose>.080 .001 .224 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.030 .016 .007</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.23 .27 .32 1</ambient>
+            <diffuse>.23 .27 .32 1</diffuse>
+          </material>
+        </visual>
+        <collision name="bracket_collision">
+          <pose>.080 .001 .224 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.030 .016 .007</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="sensor_envelope_visual">
+          <pose>.075 .006 .230 0 0 1.5707963268</pose>
+          <geometry>
+            <box>
+              <size>.010 .026 .013</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.15 .43 .68 1</ambient>
+            <diffuse>.15 .43 .68 1</diffuse>
+          </material>
+        </visual>
+        <collision name="sensor_envelope_collision">
+          <pose>.075 .006 .230 0 0 1.5707963268</pose>
+          <geometry>
+            <box>
+              <size>.010 .026 .013</size>
+            </box>
+          </geometry>
+        </collision>
+        <sensor name="gs2" type="gpu_lidar">
+          <pose>.075 .012 .230 0 0 1.5707963268</pose>
+          <topic>/gs2/scan</topic>
+          <update_rate>15</update_rate>
+          <always_on>true</always_on>
+          <visualize>true</visualize>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>161</samples>
+                <resolution>1</resolution>
+                <min_angle>-0.872664626</min_angle>
+                <max_angle>0.872664626</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>.025</min>
+              <max>.300</max>
+              <resolution>.001</resolution>
+            </range>
+          </lidar>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,14 @@
+{
+  "folders": [
+    {"name": "ESP32", "path": "esp32_robot_arm_platformio"},
+    {"name": "Gazebo", "path": "robot_arm_gazebo"}
+  ],
+  "settings": {
+    "terminal.integrated.cwd": "${workspaceFolder:Gazebo}",
+    "files.associations": {"*.sdf": "xml", "*.urdf": "xml", "*.FCMacro": "python"},
+    "search.exclude": {"**/.pio/**": true, "**/*.FCBak": true}
+  },
+  "extensions": {
+    "recommendations": ["ms-python.python", "ms-python.debugpy", "platformio.platformio-ide"]
+  }
+}

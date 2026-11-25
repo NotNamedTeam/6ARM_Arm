@@ -2,6 +2,12 @@
 
 Учебный проект роботизированной руки с приводом MG996R. Модели печатных деталей восстановлены из STL в КОМПАС-3D.
 
+## Маркировка коробок
+
+- [Отчёт PDF](reports/Otchet_6ARM_Arm_GOST.pdf) и [редактируемый отчёт Word](reports/Otchet_6ARM_Arm_GOST.docx). Кинематическая схема, прямая и обратная задачи — на страницах 10–13.
+- [Аппликатор +15°](robot_arm_gazebo/variants/labeler_n20_15deg_straight/) со сборкой FreeCAD, сценой Gazebo и [результатами прогона](verification/gazebo-15deg-test.json).
+- [Два варианта GS2](robot_arm_gazebo/lidar_gs2/) с моделью коробки, подводом аппликатора по скану и [матрицами проверенных прогонов](robot_arm_gazebo/lidar_gs2/matrix-results.txt). Для запуска и отладки откройте [RobotArm.code-workspace](RobotArm.code-workspace) в VS Code.
+
 ## Как открыть сборку
 
 Скачайте весь репозиторий и откройте [ROBOT_controlled.a3d](models/ROBOT_controlled.a3d) в КОМПАС-3D v25. Детали и подсборки лежат рядом с главной сборкой, чтобы сохранялись ссылки между файлами.

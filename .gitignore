@@ -5,3 +5,8 @@
 *.m3d~
 Thumbs.db
 Desktop.ini
+
+__pycache__/
+*.FCBak
+/robot_arm_gazebo/variants/labeler_n20_15deg_straight/export/gazebo.log
+/robot_arm_gazebo/variants/labeler_n20_15deg_straight/export/application_motion_test.json

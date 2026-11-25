@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "GS2: запуск в Gazebo",
+      "type": "process",
+      "command": "${workspaceFolder}/lidar_gs2/demo.sh",
+      "args": ["${input:gs2Orientation}"],
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated", "clear": true}
+    },
+    {
+      "label": "GS2: расчёт и вывод матриц",
+      "type": "process",
+      "command": "${workspaceFolder}/lidar_gs2/demo.sh",
+      "args": ["${input:gs2Orientation}", "--calculate-only"],
+      "problemMatcher": [],
+      "presentation": {"reveal": "always", "panel": "dedicated", "clear": true}
+    }
+  ],
+  "inputs": [
+    {
+      "id": "gs2Orientation",
+      "type": "pickString",
+      "description": "Положение GS2 в сцене Gazebo",
+      "options": [
+        {"label": "Вертикальный скан", "value": "vertical"},
+        {"label": "Горизонтальный скан", "value": "horizontal"}
+      ],
+      "default": "vertical"
+    }
+  ]
+}
